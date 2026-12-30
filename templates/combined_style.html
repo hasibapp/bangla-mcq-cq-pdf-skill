@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCQ and Srijonshil Style</title>
+<style>
+@font-face{font-family:B;src:url(file:///usr/share/fonts/truetype/freefont/FreeSerif.ttf)}
+@font-face{font-family:B;font-weight:bold;src:url(file:///usr/share/fonts/truetype/freefont/FreeSerifBold.ttf)}
+@font-face{font-family:B;font-style:italic;src:url(file:///usr/share/fonts/truetype/freefont/FreeSerifItalic.ttf)}
+@page{size:A4;margin:9mm 9mm 11mm 9mm;@bottom-center{content:counter(page,bengali) " / " counter(pages,bengali);font:7px B}}
+
+*{margin:0;padding:0;box-sizing:border-box;color:#000}
+body{font:8.6pt/1.3 B,FreeSerif,'Noto Serif Bengali',serif;column-count:2;column-gap:6mm;column-rule:.4pt solid #000;text-align:justify}
+@media screen{body{max-width:210mm;margin:auto;padding:9mm}}
+@media screen and (max-width:600px){body{column-count:1;font-size:11pt}}
+p{margin-bottom:1.3pt}
+sub,sup{font-size:65%;line-height:0}
+.sec{font-size:10.5pt;font-weight:bold;text-align:center;background:#ddd;padding:1.5pt 4pt;margin:3pt 0 5pt;break-after:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.chapter{column-span:all;border:1pt solid #000;background:none}
+.mcq{break-inside:avoid;margin-bottom:7pt}
+.q,.ex{display:flex;gap:3pt}
+.q{font-weight:bold}
+.n{flex:0 0 17pt}
+.t{flex:1;min-width:0}
+.board{float:right;font-weight:normal;margin-left:4pt}
+.opts{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:1pt 4pt;padding-left:20pt;margin-bottom:1.3pt;text-align:left}
+.opts.two{grid-template-columns:1fr 1fr}
+.opts.one{grid-template-columns:1fr}
+.o{display:inline-flex;justify-content:center;align-items:center;width:10.5pt;height:10.5pt;padding-top:1.4pt;border:.6pt solid #000;border-radius:50%;font-size:6.2pt;line-height:1;margin-right:3pt;vertical-align:1pt}
+.ex b{white-space:nowrap}
+.f{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 1pt}
+.f>i{font-style:normal;padding:0 2pt}
+.f>i+i{border-top:.6pt solid #000}
+.math{margin:2pt 0;text-align:left}
+table{width:100%;border-collapse:collapse;font-size:7.6pt;line-height:1.2;text-align:center;margin:2pt 0}
+td,th{border:.5pt solid #000;padding:1.5pt 2pt}
+tr{break-inside:avoid}
+.stim{break-inside:avoid;border:1px solid #000;padding:3pt 4pt;margin-bottom:7pt}
+.stim .mcq{margin:4pt 0 0}
+.head{font-weight:bold}
+svg{display:block;margin:2pt auto;max-width:100%}
+svg text{font:8pt B,serif}
+
+.cq{margin-bottom:9pt}
+.lab{display:inline-block;background:#000;color:#fff;font-weight:bold;padding:0 3pt;margin-right:3pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.stim .sub{display:flex;gap:3pt;font-weight:bold}
+.sub>span:first-child{flex:0 0 15pt}
+.side{display:flow-root}
+.side svg{float:right;margin:0 0 2pt 4pt}
+.sol{display:flex;gap:4pt;margin-bottom:4pt;text-align:left}
+.sol>.lab{flex:0 0 12pt;height:12pt;padding:0;margin:0;text-align:center;line-height:11.5pt}
+.sol>.t>p,.work p{margin-bottom:2.5pt}
+.cols{display:flex;gap:5pt;align-items:flex-start}
+.work{flex:1;min-width:0}
+.given{border-left:.6pt solid #000;padding-left:5pt}
+.in{padding-left:18pt}
+.ans{font-weight:bold;white-space:nowrap}
+.keep{break-inside:avoid}
+.head{break-after:avoid}
+.geno{font-style:italic}
+
+/* ===== অধ্যায়ের ধারণা ও সূত্র (বইয়ের স্টাইল) ===== */
+.rhead{column-span:all;display:flex;align-items:flex-end;gap:3pt;margin-bottom:4pt}
+.rhead::after{content:"";flex:1;order:1;border-bottom:1.2pt dotted #000;margin-bottom:2.5pt}
+.rhead>:first-child{order:0}.rhead>:last-child{order:2}
+.banner{font-size:13pt;font-weight:bold;text-align:center;border:.8pt solid #000;border-right-width:4pt;padding:4pt 4pt 4pt 24pt;margin-bottom:5pt;break-after:avoid;background:linear-gradient(125deg,#000 13pt,#fff 13.5pt,#fff 16pt,#000 16.5pt,#000 17.5pt,#fff 18pt);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pill{font-size:11pt;font-weight:bold;text-align:center;border:.6pt solid #999;border-radius:6pt;padding:3pt;margin:5pt 0;background:linear-gradient(90deg,#aaa,#e8e8e8 22%,#eee 78%,#bbb);break-after:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ul.bx,ul.ar,ol.ro{list-style:none;margin-bottom:3pt}
+.bx>li,.ar>li,.ro>li{position:relative;padding-left:14pt;margin-bottom:1.5pt}
+.bx>li::before{content:"❑";position:absolute;left:0;font-weight:bold}
+.ar>li::before{content:"➢";position:absolute;left:3pt}
+.ro{counter-reset:r}.ro>li{counter-increment:r;padding-left:17pt}
+.ro>li::before{content:"(" counter(r,lower-roman) ")";position:absolute;left:0;font-weight:bold}
+.bx>li>b:first-child{break-after:avoid}
+th{background:#ddd;font-weight:bold;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.formula{display:inline-block;border:.8pt solid #000;padding:2pt 6pt;margin:2pt 4pt 2pt 0;vertical-align:middle;text-align:left}
+.fline{margin:3pt 0;text-align:left;break-inside:avoid}
+.vars{display:grid;grid-template-columns:auto auto 1fr;gap:1pt 4pt;margin:2pt 0 4pt 14pt;text-align:left;break-inside:avoid}
+.vars>:nth-child(3n+2)::after{content:"="}
+.explain{border-left:2pt solid #000;padding:1pt 0 1pt 5pt;margin:3pt 0;break-inside:avoid}
+.trick{border:1pt dashed #000;border-radius:5pt;padding:3pt 5pt;margin:4pt 0;break-inside:avoid}
+.trick>b:first-child{display:block;text-align:center;text-decoration:underline}
+.mnem{display:grid;grid-template-columns:1fr 1fr;text-align:center}
+.mnem>.h{font-weight:bold;text-decoration:underline}
+.flow{text-align:center;margin:4pt 0;break-inside:avoid}
+.node{display:inline-block;border:.8pt solid #000;border-radius:7pt;padding:2pt 6pt}
+.node.root{border-radius:0;font-weight:bold}
+.branch{display:flex;justify-content:space-around;align-items:flex-start;gap:5pt}
+.branch>div::before{content:"↓";display:block;font-size:11pt}
+.branch.lined{border-top:.8pt solid #000;margin:4pt 18% 0;overflow:visible}
+.branch.lined>div{margin:0 -12%}
+.series{display:flex;gap:6pt;align-items:stretch;margin:4pt 0;break-inside:avoid;text-align:left}
+.series>.arrow{width:13pt;background:#000;clip-path:polygon(50% 0,100% 9%,72% 9%,72% 100%,28% 100%,28% 9%,0 9%);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.series>.grp{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.brace{border:.8pt solid #000;border-left:0;padding:2pt 5pt;margin-bottom:4pt}
+.type{display:flex;border:1pt solid #000;font-weight:bold;font-size:10.5pt;margin-bottom:4pt;break-after:avoid;align-items:stretch}
+.type>span{padding:2pt 6pt}.type>.num,.qtag,.pub{background:#000;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.type>.title{flex:1;text-align:center}
+.dotbox{border:1pt dotted #000;padding:4pt 5pt;margin-bottom:6pt}
+.qhead{display:flex;gap:5pt;font-weight:bold;margin:6pt 0 3pt;break-after:avoid}
+.qtag{align-self:flex-start;padding:0 4pt;white-space:nowrap}
+.qhead>.t{flex:1}
+.pub{display:inline-block;border-radius:4pt;padding:1pt 6pt;font-family:Arial,sans-serif}
+figure{text-align:center;margin:3pt 0;break-inside:avoid}figcaption{font-weight:bold}
+</style>
+</head>
+<body>
+<!-- নমুনা: শুধু গঠন অনুসরণের জন্য, চূড়ান্ত PDF-এ এই লেখা থাকবে না -->
+<!-- ===== MCQ নমুনা ===== -->
+<div class="sec chapter">অধ্যায়ের নাম</div>
+<div class="sec">তাপমাত্রা স্কেল</div>
+<div class="mcq">
+ <div class="q"><span class="n">১।</span><div class="t">ফারেনহাইট স্কেলে পরমশূন্য তাপমাত্রা কত? <span class="board">[ব. বো. ২৫]</span></div></div>
+ <div class="opts ">
+  <div><span class="o">ক</span>– 409°</div>
+  <div><span class="o">খ</span>– 419.4°</div>
+  <div><span class="o">গ</span>– 429.2°</div>
+  <div><span class="o">ঘ</span>– 459.4°</div>
+ </div>
+ <p><b>উত্তর:</b> <span class="o">ঘ</span>– 459.4°</p>
+ <div class="ex"><b>ব্যাখ্যা:</b><div class="t"><div class="math"><span class="f"><i>F – 32</i><i>180</i></span> = <span class="f"><i>K – 273</i><i>100</i></span> ⇒ <span class="f"><i>F – 32</i><i>180</i></span> = <span class="f"><i>0 – 273</i><i>100</i></span> ∴ F = – 459.4°F</div></div></div>
+</div>
+<div class="mcq">
+ <div class="q"><span class="n">৫।</span><div class="t">কোন উষ্ণতামিতিক পদার্থের উষ্ণতামিতিক ধর্ম তাপমাত্রার– <span class="board">[রা. বো. ২৪]</span></div></div>
+ <div class="opts two">
+  <div><span class="o">ক</span>সমানুপাতিক</div>
+  <div><span class="o">খ</span>বর্গের সমানুপাতিক</div>
+  <div><span class="o">গ</span>ব্যস্তানুপাতিক</div>
+  <div><span class="o">ঘ</span>বর্গের ব্যস্তানুপাতিক</div>
+ </div>
+ <p><b>উত্তর:</b> <span class="o">ক</span>সমানুপাতিক</p>
+ <div class="ex"><b>ব্যাখ্যা:</b><div class="t">উষ্ণতামিতিক পদার্থের উষ্ণতামিতিক ধর্ম তাপমাত্রার পরিবর্তনের সাথে নিয়মিতভাবে পরিবর্তিত হয় এবং সহজ ও সূক্ষ্মভাবে উষ্ণতা নির্ণয় করা যায়।</div></div>
+</div>
+<div class="mcq">
+ <div class="q"><span class="n">১১।</span><div class="t">বিকিরণ পাইরোমিটারে উত্তপ্ত বস্তুর বিকিরণ ধর্ম কাজে লাগিয়ে কোন পরিসরের তাপমাত্রা পরিমাপ করা হয়?</div></div>
+ <div class="opts two">
+  <div><span class="o">ক</span>500°C এর বেশি</div>
+  <div><span class="o">খ</span>3000°C এর বেশি</div>
+  <div><span class="o">গ</span>1000°C এর বেশি</div>
+  <div><span class="o">ঘ</span>5000°C এর বেশি</div>
+ </div>
+ <p><b>উত্তর:</b> <span class="o">ক</span>500°C এর বেশি</p>
+ <div class="ex"><b>ব্যাখ্যা:</b><div class="t">থার্মোমিটারে ব্যবহৃত উষ্ণতামিতিক ধর্মের তালিকা–<table><tr><th>থার্মোমিটারের নাম</th><th>উষ্ণতামিতিক পদার্থ</th><th>উষ্ণতামিতিক ধর্ম</th><th>পাল্লা</th></tr><tr><td>রোধ থার্মোমিটার</td><td>প্লাটিনাম রোধ তার</td><td>পরিবাহীর রোধ</td><td>– 200° থেকে 1200°C</td></tr><tr><td>থার্মিস্টার</td><td>অর্ধপরিবাহক পদার্থ</td><td>তড়িৎ রোধ</td><td>– 55° থেকে 300°C</td></tr></table></div></div>
+</div>
+<div class="sec">সমোষ্ণ প্রক্রিয়া</div>
+<div class="stim">
+<p class="head">❖ নিচের উদ্দীপকটি পড় এবং ৫৬ নং প্রশ্নের উত্তর দাও।</p>
+<svg viewBox="0 0 160 105" width="150"><g fill="none" stroke="#000"><path d="M40 5V85H150"/><path d="M40 35H80M40 58H120M80 35V85M120 58V85" stroke-dasharray="3 2"/><path d="M80 25Q92 55 120 58M80 35Q95 57 120 58"/></g><text x="2" y="18">P(atm)</text><text x="30" y="38">1</text><text x="28" y="61">½</text><text x="70" y="22">M</text><text x="68" y="33">N</text><text x="125" y="61">O</text><text x="95" y="28">রুদ্ধতাপীয়</text><text x="74" y="94">1L</text><text x="114" y="94">2L</text><text x="78" y="104">আয়তন (L)</text></svg>
+<p>উদ্দীপকে O বিন্দুর তাপমাত্রা 30°C। কার্যনির্বাহক বস্তু 2 mole হিলিয়াম গ্যাস।</p>
+<div class="mcq">
+ <div class="q"><span class="n">৫৬।</span><div class="t">সমোষ্ণ প্রক্রিয়ায় কাজ হবে– <span class="board">[চ. বো. ২৬]</span></div></div>
+ <div class="opts two">
+  <div><span class="o">ক</span>– 3490 J</div>
+  <div><span class="o">খ</span>– 345.6 J</div>
+  <div><span class="o">গ</span>345.6 J</div>
+  <div><span class="o">ঘ</span>3490 J</div>
+ </div>
+ <p><b>উত্তর:</b> <span class="o">ক</span>– 3490 J</p>
+ <div class="ex"><b>ব্যাখ্যা:</b><div class="t"><div class="math">W = nRT ln(<span class="f"><i>V<sub>2</sub></i><i>V<sub>1</sub></i></span>)<br>⇒ W = 2 × 8.314 × (30 + 273) ln(<span class="f"><i>1</i><i>2</i></span>)<br>⇒ W = – 3492 J ≈ – 3490 J</div></div></div>
+</div>
+</div>
+<!-- ===== সৃজনশীল নমুনা ===== -->
+<div class="sec">সৃজনশীল প্রশ্ন ও সমাধান</div>
+<div class="cq">
+<div class="stim">
+<div class="side"><span class="lab">প্রশ্ন ▶ ৩</span>5 × 10<sup>5</sup> Pa চাপে কোনো আবদ্ধ গ্যাসে 2400 J তাপ সরবরাহ করায় গ্যাসের আয়তন 1.6 × 10<sup>3</sup> cm<sup>3</sup> থেকে পরিবর্তিত হয়ে 3.2 × 10<sup>3</sup> cm<sup>3</sup> হলো। একজন শিক্ষার্থী উক্ত গ্যাসের অন্তঃস্থ শক্তির পরিবর্তন 1.6 × 10<sup>3</sup> J পেল। সে উক্ত গ্যাসের তাপমাত্রা পরিমাপের জন্য একটি রোধ থার্মোমিটার ব্যবহার করলো। থার্মোমিটারটির বরফবিন্দু, বাষ্পবিন্দু ও গ্যাসের চূড়ান্ত তাপমাত্রায় রোধ যথাক্রমে 12 Ω, 24 Ω ও 36 Ω প্রদর্শন করে।</div>
+<div class="sub"><span>(গ)</span><div class="t">উদ্দীপকে বর্ণিত গ্যাসের চূড়ান্ত তাপমাত্রা নির্ণয় কর। <span class="board">[ব. বো. ২৫]</span></div></div>
+<div class="sub"><span>(ঘ)</span><div class="t">উদ্দীপকের শিক্ষার্থীরা প্রাপ্ত অন্তঃস্থ শক্তির পরিবর্তন সঠিক ছিল কি না– গাণিতিক বিশ্লেষণের মাধ্যমে যাচাই কর। <span class="board">[ব. বো. ২৫]</span></div></div>
+</div>
+<p class="head">সমাধান:</p>
+<div class="sol"><span class="lab">গ</span><div class="t"><div class="cols keep"><div class="work"><p>আমরা জানি, <span class="f"><i>C</i><i>100</i></span> = <span class="f"><i>S – M</i><i>B – M</i></span></p><p>⇒ <span class="f"><i>C</i><i>100</i></span> = <span class="f"><i>36 – 12</i><i>24 – 12</i></span></p><p>⇒ C = 200°C</p></div><div class="given"><p>দেওয়া আছে,</p><p>বরফ বিন্দুতে রোধ, M = 12 Ω</p><p>বাষ্পবিন্দুতে রোধ, B = 24 Ω</p><p>চূড়ান্ত তাপমাত্রায় রোধ, S = 36 Ω</p></div></div><p>∴ চূড়ান্ত তাপমাত্রা 200°C <span class="ans">(Ans.)</span></p></div></div>
+<div class="sol"><span class="lab">ঘ</span><div class="t"><p>দেওয়া আছে, আবদ্ধ গ্যাসের চাপ, P = 5 × 10<sup>5</sup> Pa</p><p>গ্যাসের আদি আয়তন, V<sub>1</sub> = 1.6 × 10<sup>–3</sup> m<sup>3</sup></p><p>গ্যাসের শেষ আয়তন, V<sub>2</sub> = 3.2 × 10<sup>–3</sup> m<sup>3</sup></p><p>তাপ সরবরাহ, dQ = 2400 J</p><p>আমরা জানি, কাজ, dW = PdV = P(V<sub>2</sub> – V<sub>1</sub>)</p><p class="in">= 5 × 10<sup>5</sup> × (3.2 × 10<sup>–3</sup> – 1.6 × 10<sup>–3</sup>) = 800 J</p><p>∴ অন্তঃস্থ শক্তির পরিবর্তন, dU = dQ – dW = 2400 – 800 = 1.6 × 10<sup>3</sup> J</p><p>অতএব উদ্দীপকের শিক্ষার্থীর প্রাপ্ত অন্তঃস্থ শক্তির পরিবর্তন সঠিক ছিল। <span class="ans">(Ans.)</span></p></div></div>
+</div>
+<div class="cq">
+<div class="stim">
+<div class="side"><span class="lab">প্রশ্ন ▶ ৪</span><svg width="105" viewBox="0 0 130 115"><g fill="none" stroke="#000"><path d="M30 12V95H122"/><path d="M52 25L104 70H52V25"/><path d="M30 25H52M30 70H52M52 70V95M104 70V95" stroke-dasharray="3 2"/><path d="M72 37l8 7-10-2M52 52l-3 7M52 52l3 7M78 70l7-3M78 70l7 3"/></g><text x="4" y="9">P(Nm⁻²)</text><text x="14" y="28">20</text><text x="14" y="73">10</text><text x="55" y="24">B</text><text x="41" y="67">A</text><text x="108" y="69">C</text><text x="20" y="105">O</text><text x="50" y="106">4</text><text x="102" y="106">8</text><text x="92" y="114">V(m³)</text></svg>উপরের লেখচিত্রে n = 1 mole গ্যাসের জন্য P – V লেখের চক্রীয় প্রক্রিয়া দেখানো হয়েছে। B বিন্দুতে উৎস হতে 200 J তাপ গৃহীত হয়।</div>
+<div class="sub"><span>(গ)</span><div class="t">CA ও AB পথে মোট কৃত কাজ কত? <span class="board">[সি. বো. ২৪; অনুরূপ সি. বো. ১৭]</span></div></div>
+<div class="sub"><span>(ঘ)</span><div class="t">BC পথে অভ্যন্তরীণ শক্তির পরিবর্তন নির্ণয় করা সম্ভব হবে কি? গাণিতিকভাবে বিশ্লেষণ কর। <span class="board">[সি. বো. ২৪]</span></div></div>
+</div>
+<p class="head">সমাধান:</p>
+<div class="sol"><span class="lab">গ</span><div class="t"><p>CA প্রক্রিয়াটি সমচাপ এবং AB প্রক্রিয়াটি সমআয়তন প্রক্রিয়া।</p><p>W<sub>CA</sub> = P(V<sub>f</sub> – V<sub>i</sub>) = 10 × (4 – 8) = – 40 J</p><p>W<sub>AB</sub> = PΔV = P × 0 = 0 J</p><p>∴ মোট কৃতকাজ, W = W<sub>CA</sub> + W<sub>AB</sub> = – 40 J <span class="ans">(Ans.)</span></p></div></div>
+<div class="sol"><span class="lab">ঘ</span><div class="t"><p>BC প্রক্রিয়ায় কৃতকাজ,</p><p>ΔW<sub>BC</sub> = BCDE ট্রাপিজিয়ামের</p><p>ক্ষেত্রফল = <span class="f"><i>1</i><i>2</i></span> × (8 – 4) × (10 + 20)</p><p class="in">= 60 J</p><p>দেওয়া আছে, ΔQ<sub>BC</sub> = 200 J</p><p>আমরা জানি, ΔQ = ΔU<sub>BC</sub> + ΔW</p><p class="in">⇒ 200 = ΔU<sub>BC</sub> + 60</p><p class="in">∴ ΔU<sub>BC</sub> = 140 J</p><p>সুতরাং, BC পথে অভ্যন্তরীণ শক্তির পরিবর্তন নির্ণয় করা সম্ভব। <span class="ans">(Ans.)</span></p></div></div>
+</div>
+
+<!-- ===== ধারণা ও সূত্র নমুনা ===== -->
+<div class="rhead"><span>২৩৪</span><span>HSC Chemistry 2<sup>nd</sup> Paper Chapter-4</span></div>
+<div class="banner">এই অধ্যায়ের গুরুত্বপূর্ণ ধারণা ও সূত্রাবলি</div>
+<div class="pill">তড়িৎ বিশ্লেষ্যের পরিবাহিতা</div>
+<ul class="bx"><li><b>তড়িৎ পরিবহন অনুসারে পদার্থ ২ প্রকার:</b>
+ <ol class="ro"><li><b>পরিবাহী:</b> কপার, গ্রাফাইট</li><li><b>অপরিবাহী:</b> কাঠ, কাঁচ</li></ol></li></ul>
+<div class="flow"><span class="node root">তড়িৎ বিশ্লেষ্য পরিবাহী</span>
+ <div class="branch"><div><span class="node"><b>সবল</b><br>HCl, NaCl</span></div><div><span class="node"><b>দুর্বল</b><br>CH<sub>3</sub>COOH</span></div></div></div>
+<div class="pill">ফ্যারাডের সূত্র</div>
+<ul class="bx"><li><b>প্রথম সূত্র:</b> তড়িৎদ্বারে উৎপন্ন পদার্থের ভর প্রবাহিত চার্জের সমানুপাতিক।
+ <div class="fline">∴ <span class="formula">W = ZQ = ZIt</span> [Q = It]</div>
+ <div class="fline"><span class="formula">W = <span class="f"><i>MIt</i><i>eF</i></span></span></div></li></ul>
+<p><b>এখানে,</b></p>
+<div class="vars">
+ <span>W</span><span></span><span>জমা হওয়া ভর (g)</span>
+ <span>Z</span><span></span><span>তড়িৎ রাসায়নিক তুল্যাঙ্ক (g C<sup>–1</sup>)</span>
+ <span>Q</span><span></span><span>চার্জ (C)</span>
+ <span>I</span><span></span><span>তড়িৎ প্রবাহ (A)</span>
+ <span>t</span><span></span><span>সময় (s)</span>
+ <span>M</span><span></span><span>মোলার ভর (g mol<sup>–1</sup>)</span>
+ <span>e</span><span></span><span>যোজ্যতা</span>
+ <span>F</span><span></span><span>96500 C mol<sup>–1</sup></span>
+</div>
+<div class="explain"><b>সূত্রের ব্যাখ্যা:</b> প্রবাহ বা সময় দ্বিগুণ করলে চার্জ দ্বিগুণ হয়, তাই জমা ভরও দ্বিগুণ হয়।</div>
+<div class="trick"><b>মনে রাখার ট্রিক: ক্যাটায়ন সারি</b>
+ <div class="mnem"><span class="h">ছন্দ</span><span class="h">ক্যাটায়ন</span>
+ <span>লি</span><span>Li<sup>+</sup></span><span>কে</span><span>K<sup>+</sup></span><span>কা</span><span>Ca<sup>2+</sup></span><span>না</span><span>Na<sup>+</sup></span></div></div>
+<table><tr><th>তড়িৎ বিশ্লেষ্য</th><th>ক্যাথোডে উৎপাদ</th><th>অ্যানোডে উৎপাদ</th></tr>
+<tr><td>NaCl (গলিত)</td><td>Na</td><td>Cl<sub>2</sub></td></tr><tr><td>NaOH (aq)</td><td>H<sub>2</sub></td><td>O<sub>2</sub></td></tr></table>
+<div class="series"><div class="arrow"></div><div>Li<br>K<br>Ca<br>Na<br>Zn<br>Fe<br><span class="formula">H<sub>2</sub></span><br>Cu<br>Ag</div>
+ <div class="grp"><div class="brace">পানি থেকে H<sub>2</sub> প্রতিস্থাপন করে (Li – Na)</div><div class="brace">এসিড থেকে H<sub>2</sub> প্রতিস্থাপন করে (Li – Fe)</div><div class="brace">H<sub>2</sub> প্রতিস্থাপন করতে পারে না (Cu, Ag)</div></div></div>
+<figure><svg viewBox="0 0 200 105" width="200"><path d="M40 8V88H180" fill="none" stroke="#000"/><path d="M40 4l-3 7h6zM184 88l-7-3v6z"/><path d="M55 20C65 65 100 76 160 78" fill="none" stroke="#000"/><text x="22" y="30">Λ</text><text x="105" y="102">√C</text><text x="90" y="25">দুর্বল তড়িৎ বিশ্লেষ্য</text></svg><figcaption>চিত্র: Λ বনাম √C</figcaption></figure>
+<div class="type"><span>Type</span><span class="num">03</span><span class="title">কোষ বিভব ও নার্নস্ট সমীকরণ</span></div>
+<div class="dotbox"><ul class="bx"><li><b>নার্নস্ট সমীকরণ:</b></li></ul>
+ <div class="cols"><div class="work"><span class="formula">E<sub>cell</sub> = E°<sub>cell</sub> – <span class="f"><i>0.0592</i><i>n</i></span> log Q</span><p>(25°C তাপমাত্রায়)</p></div>
+ <div class="given">n = স্থানান্তরিত e<sup>–</sup> সংখ্যা<br>Q = বিক্রিয়া ভাগফল<br>E°<sub>cell</sub> = প্রমাণ কোষ বিভব</div></div>
+ <p><span class="formula">ΔG = – nFE</span></p></div>
+<div class="qhead"><span class="qtag">প্রশ্ন ▶ ১৮</span><div class="t">Zn/Zn<sup>2+</sup> || Cu<sup>2+</sup>/Cu কোষের বিক্রিয়া লেখ।</div></div>
+<div class="sol"><span class="lab">গ</span><div class="t"><p>Zn + Cu<sup>2+</sup> ⟶ Zn<sup>2+</sup> + Cu</p></div></div>
+<span class="pub">প্রকাশনীর নাম</span>
+</body>
+</html>
